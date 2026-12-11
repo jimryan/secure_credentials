@@ -63,7 +63,7 @@ module SecureCredentials
 
       # ERB -> YAML.safe_load with aliases support.
       def load_yaml(string)
-        YAML.safe_load(ERB.new(string).result, [], [], true)
+        YAML.safe_load(ERB.new(string).result, permitted_classes: [], permitted_symbols: [], aliases: true)
       end
     end
 
